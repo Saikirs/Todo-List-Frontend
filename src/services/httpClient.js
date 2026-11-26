@@ -56,4 +56,10 @@ async function requisicao(caminho, opcoes) {
  const { dados } = await enviar(caminho, opcoes)
  return dados
 }
-export { requisicao, registrarAoSessaoInvalida, ErroHttp }
+async function requisicaoPaginada(caminho, opcoes) {
+ const { dados, resposta } = await enviar(caminho, opcoes)
+ const total = Number(resposta.headers.get('X-Total-Count') ?? dados.length)
+ return { itens: dados, total }
+}
+
+export { requisicao, requisicaoPaginada, registrarAoSessaoInvalida, ErroHttp }

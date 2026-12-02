@@ -7,6 +7,7 @@ import { LoginPage } from "../pages/LoginPage";
 import { CadastroPage } from "../pages/Cadastro";
 import { NotFoundPage } from "../pages/NotFoundPage";
 import { RecuperarSenhaPage } from "../pages/RecuperarSenhaPage";
+import { RedefinirSenhaPage } from '../pages/RedefinirSenhaPage';
 import { AuthenticatedLayout } from "../components/AuthenticatedLayout";
 import { RequireAuth } from "./guards/RequireAuth";
 
@@ -28,6 +29,7 @@ const routeConfig = [
         {path: '/login', element: <LoginPage/>},
         {path: '/cadastro', element: <CadastroPage/>},
         {path: '/recuperar-senha', element: <RecuperarSenhaPage/>},
+        {path: '/redefinir-senha', element: <RedefinirSenhaPage />},
         {path: '/about', element: <About/>},
         {path: '*', element: <NotFoundPage/>},
       ],
